@@ -1,75 +1,18 @@
-# React + TypeScript + Vite
+# wasm-llm-lab
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+É um ambiente experimental para medir como a alocação de tensores e o gerenciamento de memória entre **WebAssembly** e a **engine V8** afetam o consumo de memória e o desempenho da inferência de LLMs executados localmente no navegador.
 
-Currently, two official plugins are available:
+> **Status:** 🚧 MVP em desenvolvimento. Projeto de pesquisa em andamento, iniciado em 04 de nov. 2026. Criação do Repositório: 21 nov. 2026.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Contexto
+**Questão de Pesquisa:** Como a alocação de tensores e o gerenciamento de memória entre o WebAssembly e a engine V8 impactam o consumo de memória e o desempenho da inferência de LLMs locais no browser?
 
-## React Compiler
+**Eixo:** Impacto de memória e GC em modelos de IA no navegador (WebAssembly / ONNX Runtime Web).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+## Stack
+| Camada | Tecnologias |
+|--------|-------------|
+| Interface | React 19.3 + TypeScript 6.0.3 + CSS |
+| Build | Vite 8.3.8 |
+| Ferramentas | Node.js 24.20.0 + npm 11.19.0 |
