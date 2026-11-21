@@ -1,0 +1,264 @@
+
+/* Página principal */
+.pagina-laboratorio {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #333;
+  font-family: Arial, sans-serif;
+}
+
+/* Cabeçalho */
+.cabecalho-pagina {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ddd;
+}
+
+.cabecalho-pagina h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #222;
+}
+
+.cabecalho-pagina p {
+  margin: 0;
+  font-size: 14px;
+  color: #777;
+}
+
+/* Configurações do modelo */
+.painel-modelo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #f7f7f7;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.grupo-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.grupo-campo label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+}
+
+.grupo-campo select {
+  min-width: 280px;
+  padding: 9px 12px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  color: #333;
+  font-size: 14px;
+}
+
+.status-modelo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #777;
+}
+
+.indicador-status {
+  width: 9px;
+  height: 9px;
+  background: #aaa;
+  border-radius: 50%;
+}
+
+/* Painel de conversação */
+.painel-conversacao {
+  display: flex;
+  flex-direction: column;
+  min-height: 550px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+/* Cabeçalho da conversa */
+.cabecalho-conversacao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.cabecalho-conversacao h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Área das mensagens */
+.area-mensagens {
+  flex: 1;
+  min-height: 300px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding: 20px 8px;
+}
+
+/* Estado vazio */
+.conversa-vazia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  text-align: center;
+  color: #999;
+}
+
+.conversa-vazia h3 {
+  margin-bottom: 5px;
+  color: #666;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.conversa-vazia p {
+  font-size: 13px;
+}
+
+/* Mensagens */
+.mensagem {
+  width: fit-content;
+  max-width: 75%;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.mensagem strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #666;
+}
+
+.mensagem p {
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mensagem-usuario {
+  margin-left: auto;
+  background: #f1f1f1;
+}
+
+.mensagem-sistema {
+  margin-right: auto;
+  background: #fafafa;
+}
+
+/* Formulário de mensagem */
+.formulario-mensagem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+}
+
+.formulario-mensagem label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+}
+
+.formulario-mensagem textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  background: #fafafa;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  resize: vertical;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+.formulario-mensagem textarea:focus,
+.grupo-campo select:focus {
+  outline: none;
+  border-color: #888;
+}
+
+/* Rodapé do campo de mensagem */
+.rodape-mensagem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.rodape-mensagem span {
+  font-size: 12px;
+  color: #999;
+}
+
+/* Botões */
+.formulario-mensagem button,
+.botao-secundario {
+  padding: 9px 18px;
+  background: #e9e9e9;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  color: #333;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.formulario-mensagem button:hover,
+.botao-secundario:hover {
+  background: #ddd;
+}
+
+.formulario-mensagem button:disabled {
+  background: #f2f2f2;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+/* Responsividade */
+@media (max-width: 700px) {
+  .painel-modelo {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .grupo-campo select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .cabecalho-conversacao,
+  .rodape-mensagem {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mensagem {
+    max-width: 90%;
+  }
+}

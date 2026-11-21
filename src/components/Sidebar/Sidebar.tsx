@@ -1,23 +1,24 @@
+import { NavLink } from "react-router-dom";
 import "./Sidebar.css";
 
 function Sidebar() {
   return (
     <aside className="sidebar">
-      <div>
+      <div className="sidebar-header">
         <h2>wasm-llm-lab</h2>
       </div>
 
-      <nav>
+      <nav className="sidebar-nav">
         <ul>
-          <li><a href="#">Dashboard</a></li>
-          <li><a href="#">Laboratório</a></li>
-          <li><a href="#">Experimento</a></li>
-          <li><a href="#">Configurações</a></li>
+          <li><NavLink to="/">Dashboard</NavLink></li>
+          <li><NavLink to="/laboratorio">Laboratório</NavLink></li>
+          <li><NavLink to="/experimentos">Experimentos</NavLink></li>
+          <li><NavLink to="/configuracoes">Configurações</NavLink></li>
         </ul>
       </nav>
 
       <div className="sidebar-footer">
-        <span>status: pronto</span>
+        <span>Status: pronto</span>
       </div>
     </aside>
   );

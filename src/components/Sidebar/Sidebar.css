@@ -40,6 +40,12 @@
   border-radius: 4px;
 }
 
+.sidebar-nav a.active {
+  background-color: #e5e5e5;
+  border-color: #cccccc;
+  font-weight: 600;
+}
+
 .sidebar-nav a:hover {
   background-color: #e5e5e5;
   border-color: #cccccc;
