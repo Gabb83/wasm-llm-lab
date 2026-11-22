@@ -1,7 +1,7 @@
 
 import { BrowserRouter, Routes, Route, } from "react-router-dom";
 import MainLayout from "./components/layouts/MainLayout";
-import Dashboard from "./pages/configuracoes/Configuracoes";
+import Dashboard from "./pages/dashboard/Dashboard";
 import Laboratorio from "./pages/laboratorio/Laboratorio";
 import Experimentos from "./pages/experimento/Experimento";
 import Configuracoes from "./pages/configuracoes/Configuracoes";
