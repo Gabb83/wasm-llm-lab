@@ -1,97 +1,130 @@
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+:root {
+  --azul: #2563eb;
+  --azul-hover: #1d4ed8;
+  --roxo: #7c3aed;
+  --verde: #16a34a;
+  --fundo: #f8fafc;
+  --superficie: #ffffff;
+  --borda: #e2e8f0;
+  --texto: #1e293b;
+  --texto-secundario: #64748b;
+}
+
 .pagina-laboratorio {
   max-width: 1200px;
   margin: 0 auto;
-  color: #333;
-  font-family: Arial, sans-serif;
+  padding: 8px;
+  color: var(--texto);
+  font-family: Inter, Arial, sans-serif;
 }
 
 /* Cabeçalho */
+
 .cabecalho-pagina {
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #ddd;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--borda);
 }
 
 .cabecalho-pagina h1 {
-  margin: 0 0 6px;
-  font-size: 24px;
-  font-weight: 600;
-  color: #222;
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+  color: var(--texto);
 }
 
 .cabecalho-pagina p {
   margin: 0;
   font-size: 14px;
-  color: #777;
+  color: var(--texto-secundario);
 }
 
-/* Configurações do modelo */
+/* Configurações */
+
 .painel-modelo {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 10px 14px;
-  margin-bottom: 12px;
-  background: #f7f7f7;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  align-items: end;
+  gap: 20px;
+  padding: 22px;
+  margin-bottom: 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
 }
 
 .grupo-campo {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .grupo-campo label,
 .formulario-mensagem label {
   font-size: 13px;
   font-weight: 600;
-  color: #444;
+  color: #475569;
 }
 
 .grupo-campo select {
-  min-width: 260px;
-  padding: 8px 10px;
+  min-width: 180px;
+  padding: 10px 12px;
   background: #fff;
-  border: 1px solid #ccc;
-  border-radius: 3px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
   font-size: 14px;
+  color: var(--texto);
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.grupo-campo select:focus,
+.formulario-mensagem textarea:focus {
+  outline: none;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
 }
 
 .status-modelo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 10px;
   font-size: 13px;
-  color: #777;
+  color: var(--texto-secundario);
 }
 
 .indicador-status {
   width: 9px;
   height: 9px;
-  background: #aaa;
+  flex-shrink: 0;
+  background: #94a3b8;
   border-radius: 50%;
 }
 
-/* Painel de conversação: altura fixa/limitada para isolar o scroll */
+/* Conversação */
+
 .painel-conversacao {
   display: flex;
   flex-direction: column;
   height: 70vh;
   min-height: 460px;
   max-height: 760px;
-  padding: 16px 20px;
-  background: #fff;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  padding: 22px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
   overflow: hidden;
 }
 
@@ -100,27 +133,28 @@
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #eee;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--borda);
 }
 
 .cabecalho-conversacao h2 {
   margin: 0;
   font-size: 17px;
-  font-weight: 600;
+  font-weight: 650;
+  color: var(--texto);
 }
 
-/* Área das mensagens: min-height: 0 é essencial no flex para o scroll funcionar */
+/* Mensagens */
+
 .area-mensagens {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
-  padding: 14px 8px;
+  padding: 20px 8px;
 }
 
-/* Estado vazio */
 .conversa-vazia {
   height: 100%;
   display: flex;
@@ -128,30 +162,32 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  color: #999;
+  color: var(--texto-secundario);
 }
 
 .conversa-vazia h3 {
-  margin: 0 0 6px;
-  color: #666;
-  font-size: 16px;
-  font-weight: 500;
+  margin: 0 0 8px;
+  color: var(--texto);
+  font-size: 19px;
+  font-weight: 650;
 }
 
 .conversa-vazia p {
+  max-width: 360px;
   margin: 0;
-  font-size: 13px;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-/* Mensagens */
 .mensagem {
   width: fit-content;
   max-width: 75%;
-  padding: 12px 16px;
-  margin-bottom: 14px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
   font-size: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
 }
 
 .mensagem:last-child {
@@ -160,54 +196,58 @@
 
 .mensagem strong {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
   font-size: 12px;
-  color: #666;
+  font-weight: 700;
+  color: var(--texto-secundario);
 }
 
 .mensagem p {
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.65;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
 .mensagem-usuario {
   margin-left: auto;
-  background: #f1f1f1;
+  background: #eff6ff;
+  border-color: #dbeafe;
 }
 
 .mensagem-sistema {
   margin-right: auto;
-  background: #fafafa;
+  background: #f5f3ff;
+  border-color: #ede9fe;
 }
 
-/* Formulário de mensagem */
+/* Formulário */
+
 .formulario-mensagem {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: 14px;
-  border-top: 1px solid #eee;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--borda);
 }
 
 .formulario-mensagem textarea {
   width: 100%;
-  min-height: 64px;
+  min-height: 90px;
   max-height: 160px;
-  padding: 10px 12px;
-  background: #fafafa;
-  border: 1px solid #ccc;
-  border-radius: 3px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
   resize: vertical;
   font-family: inherit;
   font-size: 14px;
+  color: var(--texto);
+  transition: border-color .2s, box-shadow .2s;
 }
 
-.formulario-mensagem textarea:focus,
-.grupo-campo select:focus {
-  outline: none;
-  border-color: #888;
+.formulario-mensagem textarea::placeholder {
+  color: #94a3b8;
 }
 
 .rodape-mensagem {
@@ -219,37 +259,59 @@
 
 .rodape-mensagem span {
   font-size: 12px;
-  color: #999;
+  color: var(--texto-secundario);
 }
 
 /* Botões */
-.formulario-mensagem button,
-.botao-secundario {
-  padding: 8px 16px;
-  background: #e9e9e9;
-  border: 1px solid #ccc;
-  border-radius: 3px;
-  color: #333;
+
+.formulario-mensagem button {
+  padding: 10px 22px;
+  background: var(--azul);
+  border: none;
+  border-radius: 8px;
+  color: white;
   font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
+  transition: background .2s, transform .2s;
 }
 
-.formulario-mensagem button:hover,
-.botao-secundario:hover {
-  background: #ddd;
+.formulario-mensagem button:hover:not(:disabled) {
+  background: var(--azul-hover);
+  transform: translateY(-1px);
 }
 
-.formulario-mensagem button:disabled {
-  background: #f2f2f2;
-  color: #aaa;
+.botao-secundario {
+  padding: 9px 15px;
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .2s;
+}
+
+.botao-secundario:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: var(--azul);
+}
+
+button:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
 /* Responsividade */
+
 @media (max-width: 700px) {
-  .painel-modelo,
-  .cabecalho-conversacao,
-  .rodape-mensagem {
+  .pagina-laboratorio {
+    padding: 4px;
+  }
+
+  .painel-modelo {
     align-items: stretch;
     flex-direction: column;
   }
@@ -257,6 +319,10 @@
   .grupo-campo select {
     min-width: 0;
     width: 100%;
+  }
+
+  .status-modelo {
+    align-items: flex-start;
   }
 
   .painel-conversacao {
@@ -268,4 +334,32 @@
   .mensagem {
     max-width: 90%;
   }
+
+  .rodape-mensagem {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .formulario-mensagem button {
+    width: 100%;
+  }
+}
+
+.status-pronto {
+  background: #16a34a;
+  box-shadow: 0 0 0 4px #dcfce7;
+}
+
+.status-gerando {
+  background: #2563eb;
+  box-shadow: 0 0 0 4px #dbeafe;
+}
+
+.status-carregando {
+  background: #7c3aed;
+  box-shadow: 0 0 0 4px #ede9fe;
+}
+
+.status-erro {
+  background: #dc2626;
 }

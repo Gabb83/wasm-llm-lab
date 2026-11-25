@@ -138,7 +138,7 @@ function Laboratorio() {
         </div>
 
         <div className="status-modelo">
-          <span className="indicador-status"></span>
+          <span className={`indicador-status status-${estado}`}></span>
           <span>{textoStatus}</span>
           <button
             type="button"
