@@ -226,8 +226,7 @@ function Configuracoes() {
           </div>
         )}        
       </section>
-
-      {/* INFORMAÇÕES DO AMBIENTE */}
+      {/*
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
 
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -297,7 +296,7 @@ function Configuracoes() {
           </p>
         )}
       </section>
-
+      */}
     </main>
   );
 }
