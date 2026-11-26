@@ -9,6 +9,16 @@
 
 **Eixo:** Impacto de memória e GC em modelos de IA no navegador (WebAssembly / ONNX Runtime Web).
 
+## Desenho Experimental
+
+O estudo adota uma matriz fatorial $2 \times 2$ combinando **tamanho da janela de contexto** (`512` e `2.048` tokens) e **intervalo entre inferências** (`30s` e `5s`, contabilizado após o término de cada inferência, precedido por aquecimento do ambiente):
+
+| Cenário | Janela de Contexto | Intervalo entre Inferências | Frequência |
+| :--- | :---: | :---: | :---: |
+| **C1** | 512 tokens | 30s | Baixa |
+| **C2** | 2.048 tokens | 30s | Baixa |
+| **C3** | 512 tokens | 5s | Alta |
+| **C4** | 2.048 tokens | 5s | Alta |
 
 ## Stack
 | Camada | Tecnologias |
