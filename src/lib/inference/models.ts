@@ -12,7 +12,7 @@ export type ModeloConfig = {
 export const MODELOS: Record<ModeloId, ModeloConfig> = {
   qwen: {
     id: "qwen",
-    rotulo: "Qwen2.5-0.5B-Instruct",
+    rotulo: "Qwen2.5-0.5B-Instruct (INT8/Q8)",
     baseUrl: "/models/qwen2.5-0.5b-int8",
     arquivoOnnx: "model_int8.onnx",
   },
