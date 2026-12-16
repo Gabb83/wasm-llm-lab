@@ -1,14 +1,13 @@
 import Sidebar from "../Sidebar/Sidebar";
 import { Outlet } from "react-router-dom";
 
-function MainLayout() {
+export function MainLayout() {
   return (
-    <div className="app-layout">
+    <div className="flex min-h-screen items-start bg-slate-50">
       <Sidebar />
-
-      <main className="main-content">
+      <div className="min-w-0 flex-1">
         <Outlet />
-      </main>
+      </div>
     </div>
   );
 }
