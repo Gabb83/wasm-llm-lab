@@ -27,11 +27,10 @@ export function useInferenceWorker() {
   const [loadMs, setLoadMs] = useState<number | null>(null);
   const [erro, setErro] = useState<string | null>(null);
 
-  useEffect(() => {
+  const criarWorker = useCallback(() => {
     const worker = new Worker(new URL("../lib/inference/inference.worker.ts", import.meta.url), {
       type: "module",
     });
-    workerRef.current = worker;
     const mapa = pendentes.current;
 
     worker.onmessage = (ev: MessageEvent<FromWorker>) => {
@@ -45,6 +44,13 @@ export function useInferenceWorker() {
           setLoadMs(msg.loadMs);
           setProgresso(null);
           setEstado("pronto");
+          break;
+        case "unloaded":
+          setInfo(null);
+          setLoadMs(null);
+          setProgresso(null);
+          setErro(null);
+          setEstado("ocioso");
           break;
         case "token":
           mapa.get(msg.requestId)?.onToken(msg.text);
@@ -68,12 +74,20 @@ export function useInferenceWorker() {
       }
     };
 
+    return worker;
+  }, []);
+
+  useEffect(() => {
+    const worker = criarWorker();
+    workerRef.current = worker;
+    const mapa = pendentes.current;
+
     return () => {
       worker.terminate();
       workerRef.current = null;
       mapa.clear();
     };
-  }, []);
+  }, [criarWorker]);
 
   const carregar = useCallback((modelo: ModeloConfig) => {
     setErro(null);
@@ -97,5 +111,26 @@ export function useInferenceWorker() {
     });
   }, []);
 
-  return { estado, progresso, info, loadMs, erro, carregar, gerar };
+  const cancelar = useCallback(() => {
+    const msg: ToWorker = { type: "cancel" };
+    workerRef.current?.postMessage(msg);
+  }, []);
+
+  const descarregar = useCallback(() => {
+    for (const pendente of pendentes.current.values()) {
+      pendente.reject(new Error("Modelo descarregado."));
+    }
+    pendentes.current.clear();
+
+    workerRef.current?.terminate();
+    workerRef.current = criarWorker();
+
+    setProgresso(null);
+    setInfo(null);
+    setLoadMs(null);
+    setErro(null);
+    setEstado("ocioso");
+  }, [criarWorker]);
+
+  return { estado, progresso, info, loadMs, erro, carregar, gerar, cancelar, descarregar };
 }

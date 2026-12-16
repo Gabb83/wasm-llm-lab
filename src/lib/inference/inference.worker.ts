@@ -42,6 +42,8 @@ let kvHeads = 0;
 let headDim = 0;
 let pastNames: string[] = []; // nomes das entradas past_key_values.*
 let usaPositionIds = false;
+let cancelarAtual = false;
+let requestAtivo: number | null = null;
 
 const enviar = (msg: FromWorker) => self.postMessage(msg);
 
@@ -124,6 +126,23 @@ async function carregar(baseUrl: string, arquivoOnnx: string) {
     headDim,
   };
   enviar({ type: "loaded", info, loadMs: performance.now() - inicio });
+}
+
+async function descarregar() {
+  cancelarAtual = true;
+  const sess = session;
+  session = null;
+  tokenizer = null;
+  eosId = -1;
+  numLayers = 0;
+  kvHeads = 0;
+  headDim = 0;
+  pastNames = [];
+  usaPositionIds = false;
+  if (sess) {
+    await sess.release();
+  }
+  enviar({ type: "unloaded" });
 }
 
 // ---------------------------------------------------------------------------
@@ -209,11 +228,20 @@ async function forward(ids: number[], pos: number, past: Past): Promise<{ next: 
   return { next, past: novoPast };
 }
 
+function liberarPast(past: Past) {
+  for (const tensor of Object.values(past)) {
+    tensor.dispose?.();
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Geração
 // ---------------------------------------------------------------------------
 async function gerar(requestId: number, params: GenerationParams) {
   if (!session || !tokenizer) throw new Error("Carregue o modelo antes de gerar.");
+
+  cancelarAtual = false;
+  requestAtivo = requestId;
 
   const memoryStart = snapshotMemoria();
 
@@ -225,7 +253,7 @@ async function gerar(requestId: number, params: GenerationParams) {
   const perTokenMs: number[] = [];
   const gerados: number[] = [];
   let memoryAfterFirstToken = memoryStart;
-  let stoppedBy: "eos" | "max_tokens" = "max_tokens";
+  let stoppedBy: "eos" | "max_tokens" | "cancelled" = "max_tokens";
 
   const t0 = performance.now();
   let ttftMs = 0;
@@ -233,37 +261,62 @@ async function gerar(requestId: number, params: GenerationParams) {
   let pos = 0;
   let proximo = -1;
 
-  // 1) Prefill em blocos
-  for (let i = 0; i < prompt.length; i += PREFILL_CHUNK) {
-    const bloco = prompt.slice(i, i + PREFILL_CHUNK);
-    const tp = performance.now();
-    const r = await forward(bloco, pos, past);
-    perTokenMs.push(performance.now() - tp);
-    pos += bloco.length;
-    past = r.past;
-    proximo = r.next;
-  }
-
-  // 2) Decodificação token a token
-  for (let step = 0; step < params.maxNewTokens; step++) {
-    if (step === 0) {
-      ttftMs = performance.now() - t0;
-      memoryAfterFirstToken = snapshotMemoria();
+  try {
+    // 1) Prefill em blocos
+    for (let i = 0; i < prompt.length; i += PREFILL_CHUNK) {
+      if (cancelarAtual) {
+        stoppedBy = "cancelled";
+        break;
+      }
+      const bloco = prompt.slice(i, i + PREFILL_CHUNK);
+      const tp = performance.now();
+      const r = await forward(bloco, pos, past);
+      perTokenMs.push(performance.now() - tp);
+      pos += bloco.length;
+      past = r.past;
+      proximo = r.next;
+      if (cancelarAtual) {
+        stoppedBy = "cancelled";
+        break;
+      }
     }
-    if (params.stopAtEos && proximo === eosId) {
-      stoppedBy = "eos";
-      break;
-    }
-    gerados.push(proximo);
-    enviar({ type: "token", requestId, text: tokenizer.decode(gerados, { skip_special_tokens: true }) });
 
-    if (step === params.maxNewTokens - 1) break;
-    const tp = performance.now();
-    const r = await forward([proximo], pos, past);
-    perTokenMs.push(performance.now() - tp);
-    pos += 1;
-    past = r.past; // o KV cache anterior vira lixo => alvo do GC
-    proximo = r.next;
+    // 2) Decodificação token a token
+    if (stoppedBy !== "cancelled") {
+      for (let step = 0; step < params.maxNewTokens; step++) {
+        if (cancelarAtual) {
+          stoppedBy = "cancelled";
+          break;
+        }
+        if (step === 0) {
+          ttftMs = performance.now() - t0;
+          memoryAfterFirstToken = snapshotMemoria();
+        }
+        if (params.stopAtEos && proximo === eosId) {
+          stoppedBy = "eos";
+          break;
+        }
+        gerados.push(proximo);
+        enviar({ type: "token", requestId, text: tokenizer.decode(gerados, { skip_special_tokens: true }) });
+
+        if (step === params.maxNewTokens - 1) break;
+        if (cancelarAtual) {
+          stoppedBy = "cancelled";
+          break;
+        }
+        const tp = performance.now();
+        const r = await forward([proximo], pos, past);
+        perTokenMs.push(performance.now() - tp);
+        pos += 1;
+        past = r.past; // o KV cache anterior vira lixo => alvo do GC
+        proximo = r.next;
+      }
+    }
+  } finally {
+    liberarPast(past);
+    if (requestAtivo === requestId) {
+      requestAtivo = null;
+    }
   }
 
   const totalMs = performance.now() - t0;
@@ -298,6 +351,16 @@ async function gerar(requestId: number, params: GenerationParams) {
 self.onmessage = async (ev: MessageEvent<ToWorker>) => {
   const msg = ev.data;
   try {
+    if (msg.type === "cancel") {
+      if (msg.requestId === undefined || msg.requestId === requestAtivo) {
+        cancelarAtual = true;
+      }
+      return;
+    }
+    if (msg.type === "unload") {
+      await descarregar();
+      return;
+    }
     if (msg.type === "load") {
       await carregar(msg.model.baseUrl, msg.model.arquivoOnnx);
     } else if (msg.type === "generate") {

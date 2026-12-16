@@ -26,6 +26,7 @@ const mb = (bytes: number | null) =>
 function Laboratorio() {
   const [mensagens, setMensagens] = useState<Mensagem[]>([]);
   const [prompt, setPrompt] = useState("");
+  const [interrompendo, setInterrompendo] = useState(false);
 
   const {
     estado,
@@ -34,6 +35,8 @@ function Laboratorio() {
     loadMs,
     erro,
     gerar,
+    cancelar,
+    descarregar,
     modeloId,
     maxContext,
     maxNewTokens,
@@ -126,7 +129,11 @@ function Laboratorio() {
       );
 
       atualizarResposta({
-        content: text,
+        content:
+          text ||
+          (metrics.stoppedBy === "cancelled"
+            ? "Geração interrompida."
+            : ""),
         metrics,
       });
     } catch (e) {
@@ -135,6 +142,8 @@ function Laboratorio() {
           e instanceof Error ? e.message : String(e)
         }`,
       });
+    } finally {
+      setInterrompendo(false);
     }
   }
 
@@ -167,12 +176,26 @@ function Laboratorio() {
           </span>
         </div>
 
-        <Link
-          className="botao-secundario"
-          to="/configuracoes"
-        >
-          Gerenciar configurações
-        </Link>
+        <div className="acoes-modelo">
+          {(estado === "pronto" ||
+            estado === "gerando" ||
+            estado === "carregando") && (
+            <button
+              type="button"
+              className="botao-secundario botao-perigo"
+              onClick={descarregar}
+            >
+              Descarregar modelo
+            </button>
+          )}
+
+          <Link
+            className="botao-secundario"
+            to="/configuracoes"
+          >
+            Gerenciar configurações
+          </Link>
+        </div>
       </section>
 
       {erro && <p role="alert">⚠️ {erro}</p>}
@@ -241,6 +264,8 @@ function Laboratorio() {
                     {mb(mensagem.metrics.memoryEnd.jsHeapUsed)}
                     {" · "}WASM{" "}
                     {mb(mensagem.metrics.memoryEnd.wasmBytes)}
+                    {mensagem.metrics.stoppedBy === "cancelled" &&
+                      " · interrompida"}
                   </small>
                 )}
               </article>
@@ -271,14 +296,28 @@ function Laboratorio() {
                 : "Carregue o modelo para habilitar o envio."}
             </span>
 
-            <button
-              type="submit"
-              disabled={
-                !prompt.trim() || estado !== "pronto"
-              }
-            >
-              Enviar
-            </button>
+            {estado === "gerando" ? (
+              <button
+                type="button"
+                className="botao-interromper"
+                onClick={() => {
+                  setInterrompendo(true);
+                  cancelar();
+                }}
+                disabled={interrompendo}
+              >
+                {interrompendo ? "Interrompendo…" : "Interromper geração"}
+              </button>
+            ) : (
+              <button
+                type="submit"
+                disabled={
+                  !prompt.trim() || estado !== "pronto"
+                }
+              >
+                Enviar
+              </button>
+            )}
           </div>
         </form>
       </section>

@@ -14,6 +14,7 @@ function Configuracoes() {
     loadMs,
     erro,
     carregar,
+    descarregar,
     modeloId,
     setModeloId,
     maxContext,
@@ -184,6 +185,18 @@ function Configuracoes() {
               ? "Recarregar modelo"
               : "Carregar modelo"}
           </button>
+
+          {(estado === "pronto" ||
+            estado === "gerando" ||
+            estado === "carregando") && (
+            <button
+              type="button"
+              onClick={descarregar}
+              className="rounded-xl border border-red-200 bg-white px-5 py-3 text-sm font-semibold text-red-600 shadow-sm transition hover:bg-red-50"
+            >
+              Descarregar modelo
+            </button>
+          )}
           <p className="text-xs leading-relaxed text-slate-400">O carregamento pode levar alguns instantes, dependendo do tamanho do modelo e do dispositivo.</p>
         </div>
 
@@ -226,7 +239,7 @@ function Configuracoes() {
           </div>
         )}        
       </section>
-      {/*
+      
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
 
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
@@ -296,7 +309,7 @@ function Configuracoes() {
           </p>
         )}
       </section>
-      */}
+      
     </main>
   );
 }

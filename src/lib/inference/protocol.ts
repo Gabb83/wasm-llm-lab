@@ -36,7 +36,7 @@ export type GenerationMetrics = {
   /** Tempo de cada passo (prefill por chunk + 1 por token gerado), em ms. */
   perTokenMs: number[];
   prefillChunk: number;
-  stoppedBy: "eos" | "max_tokens";
+  stoppedBy: "eos" | "max_tokens" | "cancelled";
   memoryStart: MemorySnapshot;
   memoryAfterFirstToken: MemorySnapshot;
   memoryEnd: MemorySnapshot;
@@ -55,11 +55,14 @@ export type RuntimeInfo = {
 
 export type ToWorker =
   | { type: "load"; model: ModeloConfig }
-  | { type: "generate"; requestId: number; params: GenerationParams };
+  | { type: "generate"; requestId: number; params: GenerationParams }
+  | { type: "cancel"; requestId?: number }
+  | { type: "unload" };
 
 export type FromWorker =
   | { type: "progress"; loaded: number; total: number }
   | { type: "loaded"; info: RuntimeInfo; loadMs: number }
+  | { type: "unloaded" }
   | { type: "token"; requestId: number; text: string }
   | { type: "done"; requestId: number; text: string; metrics: GenerationMetrics }
   | { type: "error"; requestId?: number; message: string };

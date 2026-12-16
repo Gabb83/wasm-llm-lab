@@ -104,6 +104,13 @@
   color: var(--texto-secundario);
 }
 
+.acoes-modelo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .indicador-status {
   width: 9px;
   height: 9px;
@@ -281,6 +288,14 @@
   transform: translateY(-1px);
 }
 
+.formulario-mensagem button.botao-interromper {
+  background: #dc2626;
+}
+
+.formulario-mensagem button.botao-interromper:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
 .botao-secundario {
   padding: 9px 15px;
   background: #fff;
@@ -297,6 +312,17 @@
   background: #eff6ff;
   border-color: #bfdbfe;
   color: var(--azul);
+}
+
+.botao-perigo {
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.botao-perigo:hover:not(:disabled) {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #b91c1c;
 }
 
 button:disabled {
