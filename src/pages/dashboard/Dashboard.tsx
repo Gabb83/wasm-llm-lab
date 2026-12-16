@@ -22,7 +22,7 @@ export function Dashboard() {
   const wasmMemory = formatBytesToMb(info, "wasmMemory");
 
   const formattedLoadTime =
-    loadMs != null ? `${(loadMs / 1000).toFixed(2)} s` : "—";
+    loadMs != null ? `${(loadMs / 1000).toFixed(2)} s` : "N/D";
 
   const metrics: MetricItem[] = [
     {
