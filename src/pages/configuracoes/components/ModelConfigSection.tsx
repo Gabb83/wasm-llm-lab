@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { checkModelFiles, type ModelFilesCheck } from "../../../utils/checkModelFiles";
 import { MODELOS } from "../../../lib/inference/models";
 import { LoadProgress, type ProgressData } from "./LoadProgress";
 
@@ -37,6 +39,26 @@ export function ModelConfigSection({
     status === "pronto" || status === "gerando" || status === "carregando";
   const currentStatus = STATUS_MAP[status] ?? STATUS_MAP.ocioso;
   const selectedModel = MODELOS[modelId];
+
+  const [filesCheck, setFilesCheck] = useState<ModelFilesCheck | null>(null);
+  const [checkingFiles, setCheckingFiles] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    setCheckingFiles(true);
+
+    checkModelFiles(selectedModel)
+      .then((result) => {
+        if (!cancelled) setFilesCheck(result);
+      })
+      .finally(() => {
+        if (!cancelled) setCheckingFiles(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedModel]);  
 
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -146,7 +168,7 @@ export function ModelConfigSection({
       <div className="mt-6 flex flex-wrap items-center gap-4">
         <button
           type="button"
-          disabled={isBusy}
+          disabled={isBusy || checkingFiles || (filesCheck != null && !filesCheck.ok)}
           onClick={() => onLoad(selectedModel)}
           className="rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
         >
@@ -176,6 +198,24 @@ export function ModelConfigSection({
           className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
         >
           {error}
+        </div>
+      )}
+
+      { filesCheck && !filesCheck.ok && (
+        <div
+          role="alert"
+          className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-800"
+        >
+          <p className="font-semibold">
+            Arquivos ausentes em <code>public{selectedModel.baseUrl}/</code>:
+          </p>
+          <ul className="mt-1 list-inside list-disc">
+            {filesCheck.missing.map((file) => (
+              <li key={file}>
+                <code>{file}</code>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </section>
