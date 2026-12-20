@@ -3,7 +3,7 @@ import { Outlet } from "react-router-dom";
 
 export function MainLayout() {
   return (
-    <div className="flex min-h-screen items-start bg-slate-50">
+    <div className="flex min-h-screen items-start bg-canvas text-ink">
       <Sidebar />
       <div className="min-w-0 flex-1">
         <Outlet />

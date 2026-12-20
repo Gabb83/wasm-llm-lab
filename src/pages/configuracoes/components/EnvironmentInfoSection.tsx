@@ -30,16 +30,16 @@ export function EnvironmentInfoSection({
     : [];
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="rounded-2xl border border-line bg-surface p-6 shadow-xs">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-xs font-bold text-indigo-600">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-line-strong text-xs font-bold text-surface">
             02
           </span>
-          <h2 className="font-semibold text-slate-800">Informações do ambiente</h2>
+          <h2 className="font-semibold text-ink">Informações do ambiente</h2>
         </div>
 
-        <span className="text-xs text-slate-400">Dados técnicos do runtime</span>
+        <span className="text-xs text-ink-muted">Dados técnicos do runtime</span>
       </div>
 
       {info ? (
@@ -47,18 +47,18 @@ export function EnvironmentInfoSection({
           {metrics.map(({ label, value }) => (
             <div
               key={label}
-              className="rounded-xl border border-slate-100 bg-slate-50 p-2"
+              className="rounded-xl border border-line bg-canvas p-2"
             >
-              <span className="text-xs text-slate-900 font-bold">{label}</span>
-              <p className="mt-2 wrap-break-word text-sm font-semibold text-slate-700">
+              <span className="text-xs font-bold text-ink">{label}</span>
+              <p className="mt-2 wrap-break-word text-sm font-semibold text-ink-muted">
                 {value}
               </p>
             </div>
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-8 text-center">
-          <p className="text-sm text-slate-400">
+        <div className="rounded-xl border border-dashed border-line bg-canvas p-8 text-center">
+          <p className="text-sm text-ink-muted">
             As informações técnicas serão exibidas após o carregamento de um modelo.
           </p>
         </div>

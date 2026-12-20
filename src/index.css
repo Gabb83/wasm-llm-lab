@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+@theme {
+  --color-canvas: #f2f3f5;
+  --color-surface: #ffffff;
+  --color-subtle: #e6e8ec;
+  --color-line: #d1d5db;
+  --color-line-strong: #111111;
+
+  --color-ink: #0b0d0e;
+  --color-ink-muted: #525860;
+
+  --color-neon: #2eff6b;
+  --color-neon-bright: #5cff8d;
+  --color-neon-ink: #0a4a22;
+  --color-neon-soft: #e8fff0;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}

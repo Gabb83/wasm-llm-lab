@@ -22,11 +22,11 @@ interface ModelConfigSectionProps {
 }
 
 const STATUS_MAP: Record<InferenceState, { label: string; dotColor: string }> = {
-  pronto: { label: "Modelo pronto para uso", dotColor: "bg-green-500" },
+  pronto: { label: "Modelo pronto para uso", dotColor: "bg-neon shadow-[0_0_6px_var(--color-neon-bright)]" },
   carregando: { label: "Carregando modelo...", dotColor: "bg-amber-500" },
-  gerando: { label: "Inferência em andamento", dotColor: "bg-amber-500" },
-  erro: { label: "Falha ao carregar", dotColor: "bg-red-500" },
-  ocioso: { label: "Nenhum modelo carregado", dotColor: "bg-slate-400" },
+  gerando: { label: "Inferência em andamento", dotColor: "bg-neon animate-pulse shadow-[0_0_8px_var(--color-neon-bright)]" },
+  erro: { label: "Falha ao carregar", dotColor: "bg-red-600" },
+  ocioso: { label: "Nenhum modelo carregado", dotColor: "bg-ink-muted" },
 };
 
 export function ModelConfigSection({
@@ -61,16 +61,16 @@ export function ModelConfigSection({
   }, [selectedModel]);  
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="rounded-2xl border border-line bg-surface p-6 shadow-xs">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-xs font-bold text-indigo-600">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-line-strong text-xs font-bold text-surface">
             01
           </span>
-          <h2 className="font-semibold text-slate-800">Modelo de linguagem</h2>
+          <h2 className="font-semibold text-ink">Modelo de linguagem</h2>
         </div>
 
-        <span className="flex items-center gap-2 text-xs font-medium text-slate-500">
+        <span className="flex items-center gap-2 text-xs font-medium text-ink-muted">
           <span className={`h-2 w-2 rounded-full ${currentStatus.dotColor}`} />
           {currentStatus.label}
         </span>
@@ -80,7 +80,7 @@ export function ModelConfigSection({
         <div className="space-y-2">
           <label
             htmlFor="model-select"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-sm font-medium text-ink"
           >
             Modelo selecionado
           </label>
@@ -89,7 +89,7 @@ export function ModelConfigSection({
             value={modelId}
             disabled={isBusy}
             onChange={(event) => onModelIdChange(event.target.value as ModelId)}
-            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:bg-slate-50 cursor-pointer"
+            className="w-full cursor-pointer rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink outline-none transition focus:border-line-strong focus:ring-2 focus:ring-neon/40 disabled:cursor-not-allowed disabled:bg-canvas"
           >
             {Object.values(MODELOS).map((model) => (
               <option key={model.id} value={model.id}>
@@ -97,7 +97,7 @@ export function ModelConfigSection({
               </option>
             ))}
           </select>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-ink-muted">
             Selecione o modelo que deseja utilizar no laboratório.
           </p>
         </div>
@@ -105,7 +105,7 @@ export function ModelConfigSection({
         <div className="space-y-2">
           <label
             htmlFor="context-select"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-sm font-medium text-ink"
           >
             Janela de contexto
           </label>
@@ -114,12 +114,12 @@ export function ModelConfigSection({
             value={maxContext}
             disabled={status === "gerando"}
             onChange={(event) => onMaxContextChange(Number(event.target.value))}
-            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:bg-slate-50 cursor-pointer"
+            className="w-full cursor-pointer rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink outline-none transition focus:border-line-strong focus:ring-2 focus:ring-neon/40 disabled:cursor-not-allowed disabled:bg-canvas"
           >
             <option value={512}>512 tokens</option>
             <option value={2048}>2.048 tokens</option>
           </select>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-ink-muted">
             Quantidade máxima de tokens considerada no histórico.
           </p>
         </div>
@@ -127,7 +127,7 @@ export function ModelConfigSection({
         <div className="space-y-2">
           <label
             htmlFor="tokens-select"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-sm font-medium text-ink"
           >
             Tokens novos (máximo)
           </label>
@@ -136,30 +136,30 @@ export function ModelConfigSection({
             value={maxNewTokens}
             disabled={status === "gerando"}
             onChange={(event) => onMaxNewTokensChange(Number(event.target.value))}
-            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:bg-slate-50 cursor-pointer"
+            className="w-full cursor-pointer rounded-xl border border-line bg-surface px-4 py-3 text-sm text-ink outline-none transition focus:border-line-strong focus:ring-2 focus:ring-neon/40 disabled:cursor-not-allowed disabled:bg-canvas"
           >
             <option value={32}>32 tokens</option>
             <option value={64}>64 tokens</option>
             <option value={128}>128 tokens</option>
           </select>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-ink-muted">
             Limite de tokens que o modelo poderá gerar em cada resposta.
           </p>
         </div>
       </div>
 
-      <div className="mt-5 grid grid-cols-1 gap-4 rounded-xl border border-indigo-100 bg-indigo-50/10 p-3 sm:grid-cols-3">
+      <div className="mt-5 grid grid-cols-1 gap-4 rounded-xl border border-line bg-canvas p-3 sm:grid-cols-3">
         <div>
-          <span className="text-xs text-slate-500">Formato do modelo</span>
-          <p className="text-sm font-semibold text-slate-700">ONNX</p>
+          <span className="text-xs text-ink-muted">Formato do modelo</span>
+          <p className="text-sm font-semibold text-ink">ONNX</p>
         </div>
         <div>
-          <span className="text-xs text-slate-500">Execução</span>
-          <p className="text-sm font-semibold text-slate-700">Local · WebAssembly</p>
+          <span className="text-xs text-ink-muted">Execução</span>
+          <p className="text-sm font-semibold text-ink">Local · WebAssembly</p>
         </div>
         <div>
-          <span className="text-xs text-slate-500">Arquivo</span>
-          <p className="break-all text-sm font-semibold text-slate-700">
+          <span className="text-xs text-ink-muted">Arquivo</span>
+          <p className="break-all text-sm font-semibold text-ink">
             {selectedModel.arquivoOnnx}
           </p>
         </div>
@@ -170,7 +170,7 @@ export function ModelConfigSection({
           type="button"
           disabled={isBusy || checkingFiles || (filesCheck != null && !filesCheck.ok)}
           onClick={() => onLoad(selectedModel)}
-          className="rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+          className="cursor-pointer rounded-xl border border-line-strong bg-line-strong px-5 py-3 text-sm font-semibold text-surface shadow-xs transition hover:-translate-y-0.5 hover:bg-ink hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
         >
           {status === "pronto" ? "Recarregar modelo" : "Carregar modelo"}
         </button>
@@ -179,13 +179,13 @@ export function ModelConfigSection({
           <button
             type="button"
             onClick={onUnload}
-            className="rounded-xl border border-red-200 bg-white px-5 py-3 text-sm font-semibold text-red-600 shadow-sm transition hover:bg-red-50 cursor-pointer"
+            className="cursor-pointer rounded-xl border border-red-200 bg-surface px-5 py-3 text-sm font-semibold text-red-700 shadow-xs transition hover:bg-red-50"
           >
             Descarregar modelo
           </button>
         )}
 
-        <p className="text-xs leading-relaxed text-slate-400">
+        <p className="text-xs leading-relaxed text-ink-muted">
           O carregamento pode levar alguns instantes, dependendo do tamanho do modelo e do dispositivo.
         </p>
       </div>

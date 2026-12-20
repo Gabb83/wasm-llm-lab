@@ -201,7 +201,7 @@ function Laboratorio() {
       {erro && <p role="alert">⚠️ {erro}</p>}
 
       {info && (
-        <p style={{ fontSize: 12, color: "#777" }}>
+        <p className="mb-3 text-xs text-ink-muted">
           Threads: {info.numThreads}
           {" · "}SIMD: {String(info.simd)}
           {" · "}crossOriginIsolated:{" "}
@@ -253,7 +253,7 @@ function Laboratorio() {
                 <p>{mensagem.content || "…"}</p>
 
                 {mensagem.metrics && (
-                  <small style={{ color: "#777" }}>
+                  <small className="mt-2 block text-[11px] text-ink-muted">
                     prompt {mensagem.metrics.promptTokens} tok
                     {" · "}gerados {mensagem.metrics.generatedTokens}
                     {" · "}TTFT{" "}

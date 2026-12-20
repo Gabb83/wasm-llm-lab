@@ -19,36 +19,36 @@ export const STATUS_CONFIG: Record<InferenceStatusKey, StatusConfig> = {
     title: "Modelo pronto para utilização",
     description: "O ambiente está preparado para executar inferências locais.",
     badgeLabel: "Operacional",
-    dotColor: "bg-emerald-500",
-    badgeStyle: "bg-emerald-50 text-emerald-700",
+    dotColor: "bg-neon shadow-[0_0_8px_var(--color-neon-bright)]",
+    badgeStyle: "border border-neon-ink/20 bg-neon-soft text-neon-ink",
   },
   carregando: {
     title: "Carregando modelo...",
     description: "Aguarde enquanto o modelo é preparado para execução.",
     badgeLabel: "Carregando",
     dotColor: "bg-amber-500",
-    badgeStyle: "bg-amber-50 text-amber-700",
+    badgeStyle: "border border-amber-200 bg-amber-50 text-amber-800",
   },
   gerando: {
     title: "Inferência em andamento",
     description: "O modelo está processando uma solicitação.",
     badgeLabel: "Em execução",
-    dotColor: "bg-blue-500",
-    badgeStyle: "bg-blue-50 text-blue-700",
+    dotColor: "bg-neon shadow-[0_0_8px_var(--color-neon-bright)]",
+    badgeStyle: "border border-neon bg-neon-soft text-neon-ink",
   },
   erro: {
     title: "Falha na inicialização",
     description: "Ocorreu um problema durante o carregamento do modelo.",
     badgeLabel: "Erro",
-    dotColor: "bg-red-500",
-    badgeStyle: "bg-red-50 text-red-700",
+    dotColor: "bg-red-600",
+    badgeStyle: "border border-red-200 bg-red-50 text-red-700",
   },
   idle: {
     title: "Ambiente aguardando inicialização",
     description: "Acesse o laboratório para carregar o modelo e iniciar uma sessão.",
     badgeLabel: "Não iniciado",
-    dotColor: "bg-amber-500",
-    badgeStyle: "bg-amber-50 text-amber-700",
+    dotColor: "bg-ink-muted",
+    badgeStyle: "border border-line bg-subtle text-ink-muted",
   },
 };
 
@@ -70,12 +70,9 @@ export function detectBrowser(): string {
   return "Navegador não identificado";
 }
 
-export function formatBytesToMb(info: unknown, key: string): string {
-  if (info && typeof info === "object" && key in info) {
-    const value = (info as Record<string, unknown>)[key];
-    if (typeof value === "number") {
-      return `${(value / 1024 / 1024).toFixed(1)} MB`;
-    }
+export function formatBytesToMb(bytes: number | null | undefined): string {
+  if (typeof bytes === "number" && Number.isFinite(bytes)) {
+    return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
   }
   return "—";
 }

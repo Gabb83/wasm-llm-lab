@@ -4,6 +4,7 @@ import type {
   FromWorker,
   GenerationMetrics,
   GenerationParams,
+  MemorySnapshot,
   RuntimeInfo,
   ToWorker,
 } from "../lib/inference/protocol";
@@ -25,6 +26,7 @@ export function useInferenceWorker() {
   const [progresso, setProgresso] = useState<{ loaded: number; total: number } | null>(null);
   const [info, setInfo] = useState<RuntimeInfo | null>(null);
   const [loadMs, setLoadMs] = useState<number | null>(null);
+  const [ultimaMemoria, setUltimaMemoria] = useState<MemorySnapshot | null>(null);
   const [erro, setErro] = useState<string | null>(null);
 
   const criarWorker = useCallback(() => {
@@ -48,6 +50,7 @@ export function useInferenceWorker() {
         case "unloaded":
           setInfo(null);
           setLoadMs(null);
+          setUltimaMemoria(null);
           setProgresso(null);
           setErro(null);
           setEstado("ocioso");
@@ -56,6 +59,7 @@ export function useInferenceWorker() {
           mapa.get(msg.requestId)?.onToken(msg.text);
           break;
         case "done":
+          setUltimaMemoria(msg.metrics.memoryEnd);
           mapa.get(msg.requestId)?.resolve({ text: msg.text, metrics: msg.metrics });
           mapa.delete(msg.requestId);
           setEstado("pronto");
@@ -93,6 +97,7 @@ export function useInferenceWorker() {
     setErro(null);
     setInfo(null);
     setLoadMs(null);
+    setUltimaMemoria(null);
     setEstado("carregando");
     const msg: ToWorker = { type: "load", model: modelo };
     workerRef.current?.postMessage(msg);
@@ -128,9 +133,10 @@ export function useInferenceWorker() {
     setProgresso(null);
     setInfo(null);
     setLoadMs(null);
+    setUltimaMemoria(null)
     setErro(null);
     setEstado("ocioso");
   }, [criarWorker]);
 
-  return { estado, progresso, info, loadMs, erro, carregar, gerar, cancelar, descarregar };
+  return { estado, progresso, info, loadMs, ultimaMemoria, erro, carregar, gerar, cancelar, descarregar };
 }

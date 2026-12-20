@@ -9,7 +9,7 @@ import { StatusBanner } from "./components/StatusBanner";
 import { detectBrowser, EXPERIMENT_SCENARIOS, formatBytesToMb, type InferenceStatusKey, STATUS_CONFIG } from "../../utils/dashboardHelpers";
 
 export function Dashboard() {
-  const { estado, modeloId, info, loadMs } = useInference();
+  const { estado, modeloId, ultimaMemoria, loadMs } = useInference();
   const browser = useMemo(() => detectBrowser(), []);
   const isCrossOriginIsolated = window.crossOriginIsolated;
   const selectedModel = MODELOS[modeloId];
@@ -18,8 +18,8 @@ export function Dashboard() {
   const currentStatus =
     STATUS_CONFIG[estado as InferenceStatusKey] ?? STATUS_CONFIG.idle;
 
-  const heapMemory = formatBytesToMb(info, "heapUsed");
-  const wasmMemory = formatBytesToMb(info, "wasmMemory");
+  const heapMemory = formatBytesToMb(ultimaMemoria?.jsHeapUsed);
+  const wasmMemory = formatBytesToMb(ultimaMemoria?.wasmBytes);
 
   const formattedLoadTime =
     loadMs != null ? `${(loadMs / 1000).toFixed(2)} s` : "N/D";
@@ -39,7 +39,7 @@ export function Dashboard() {
           <circle cx="12" cy="12" r="2" />
         </svg>
       ),
-      accentClass: "bg-indigo-50 text-indigo-600",
+      accentClass: "border border-line bg-subtle text-ink",
     },
     {
       title: "Memória Heap JS",
@@ -51,7 +51,7 @@ export function Dashboard() {
           <path d="M8 9h8M8 13h5M8 17h3" />
         </svg>
       ),
-      accentClass: "bg-emerald-50 text-emerald-600",
+      accentClass: "border border-line bg-subtle text-ink",
     },
     {
       title: "Memória WASM",
@@ -63,7 +63,7 @@ export function Dashboard() {
           <path d="M8 9v6m4-6v6m4-6v6" />
         </svg>
       ),
-      accentClass: "bg-violet-50 text-violet-600",
+      accentClass: "border border-line bg-subtle text-ink",
     },
     {
       title: "Carregamento",
@@ -75,7 +75,7 @@ export function Dashboard() {
           <path d="M12 7v5l3 2" />
         </svg>
       ),
-      accentClass: "bg-amber-50 text-amber-600",
+      accentClass: "border border-line bg-subtle text-ink",
     },
   ];
 
@@ -86,8 +86,8 @@ export function Dashboard() {
 
       <section className="space-y-4">
         <div>
-          <h2 className="text-lg font-bold text-slate-800">Visão geral</h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <h2 className="text-lg font-bold text-ink">Visão geral</h2>
+          <p className="mt-1 text-sm text-ink-muted">
             Indicadores do modelo e do ambiente de execução.
           </p>
         </div>

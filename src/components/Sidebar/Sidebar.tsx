@@ -57,10 +57,10 @@ function Sidebar() {
   ];
 
   return (
-    <aside className="flex min-h-screen w-64 shrink-0 flex-col border-r border-slate-200 bg-white px-4 py-6">
-      <div className="mb-9 border-b border-slate-100 px-2 pb-6">
+    <aside className="flex min-h-screen w-64 shrink-0 flex-col border-r border-line bg-surface px-4 py-6">
+      <div className="mb-9 border-b border-line px-2 pb-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md shadow-indigo-200">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-line-strong bg-line-strong text-neon shadow-sm">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -83,7 +83,7 @@ function Sidebar() {
             </svg>
           </div>
           <div>
-            <h2 className="text-lg font-bold tracking-tight text-slate-800">
+            <h2 className="text-lg font-bold tracking-tight text-ink">
               wasm-llm-lab
             </h2>
           </div>
@@ -91,7 +91,7 @@ function Sidebar() {
       </div>
 
       <nav className="flex-1">
-        <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-400">Menu principal</p>
+        <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-ink-muted">Menu principal</p>
         <ul className="space-y-1.5">
           {menuItems.map((item) => (
             <li key={item.to}>
@@ -101,28 +101,28 @@ function Sidebar() {
                 className={({ isActive }) =>
                   `group relative flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? "bg-indigo-50 text-indigo-700 shadow-sm shadow-indigo-100/50"
-                      : "text-slate-500 hover:bg-slate-50 hover:text-indigo-600"
+                      ? "border border-line bg-subtle text-ink shadow-xs"
+                      : "border border-transparent text-ink-muted hover:bg-canvas hover:text-ink"
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
                     {isActive && (
-                      <span className="absolute bottom-2 left-0 top-2 w-1 rounded-r-full bg-gradient-to-b from-blue-500 to-indigo-600" />
+                      <span className="absolute bottom-2 left-0 top-2 w-1 rounded-r-full bg-neon shadow-[0_0_8px_var(--color-neon-bright)]" />
                     )}
                     <span
                       className={`transition-colors duration-200 ${
                         isActive
-                          ? "text-indigo-600"
-                          : "text-slate-400 group-hover:text-indigo-500"
+                          ? "text-neon-ink"
+                          : "text-ink-muted group-hover:text-ink"
                       }`}
                     >
                       {item.icon}
                     </span>
                     <span>{item.label}</span>
                     {isActive && (
-                      <span className="ml-auto h-1.5 w-1.5 rounded-full bg-indigo-500" />
+                      <span className="ml-auto h-1.5 w-1.5 rounded-full bg-neon shadow-[0_0_6px_var(--color-neon-bright)]" />
                     )}
                   </>
                 )}
@@ -132,18 +132,18 @@ function Sidebar() {
         </ul>
       </nav>
 
-      <div className="mt-6 border-t border-slate-100 pt-5">
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+      <div className="mt-6 border-t border-line pt-5">
+        <div className="rounded-xl border border-line bg-canvas p-3">
           <div className="mb-2 flex items-center gap-2">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-40" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neon-bright opacity-50" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-neon shadow-[0_0_6px_var(--color-neon-bright)]" />
             </span>
-            <span className="text-xs font-semibold text-slate-700">Ambiente disponível</span>
+            <span className="text-xs font-semibold text-ink">Ambiente disponível</span>
           </div>
-          <p className="pl-[18px] text-[11px] leading-relaxed text-slate-400">Sistema pronto para utilização.</p>
+          <p className="pl-[18px] text-[11px] leading-relaxed text-ink-muted">Sistema pronto para utilização.</p>
         </div>
-        <p className="mt-4 text-center text-[10px] font-medium tracking-wide text-slate-400">WASM LLM LAB © 2026</p>
+        <p className="mt-4 text-center text-[10px] font-medium tracking-wide text-ink-muted">WASM LLM LAB © 2026</p>
       </div>
     </aside>
   );
