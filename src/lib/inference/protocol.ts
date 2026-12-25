@@ -1,50 +1,63 @@
 import type { ModeloConfig } from "./models";
+import type { ScenarioId } from "../experiments/protocol";
 
 export type ChatMessage = { role: "system" | "user" | "assistant"; content: string };
 
-export type MemorySnapshot = {
-  /** performance.memory.usedJSHeapSize (Chrome) – heap JS do próprio worker */
-  jsHeapUsed: number | null;
-  /** performance.memory.totalJSHeapSize (Chrome) */
-  jsHeapTotal: number | null;
-  /** WebAssembly.Memory.buffer.byteLength da memória linear do ORT */
-  wasmBytes: number | null;
+export interface MemorySnapshot {
+  timestampMs: number;
+  jsHeapUsed: number;
+  jsHeapTotal: number;
+  jsHeapLimit: number;
+  wasmAllocatedBytes: number;
+  wasmPeakBytes: number;
+  wasmGrowthCount: number;
+  wasmGrowthDeltaBytes: number;
+  wasmAvailable: boolean;
 };
 
-export type GenerationParams = {
+export interface GenerationParams {
   messages: ChatMessage[];
-  /** Máximo de tokens novos a gerar. */
   maxNewTokens: number;
-  /** Janela de contexto (prompt + geração). Histórico antigo é descartado se não couber. */
   maxContext: number;
-  /** Se false, ignora o token de fim (comprimento fixo – útil nos experimentos). */
   stopAtEos: boolean;
+  sampleMemoryEveryTokens?: number;
+  scenarioId: ScenarioId;
+  runIndex?: number;
+  isWarmup?: boolean;
 };
 
-export type GenerationMetrics = {
-  promptTokens: number;
-  generatedTokens: number;
-  tokenizeMs: number;
-  /** Do início da inferência (após tokenizar) até o 1º token. */
-  ttftMs: number;
-  /** Do início da inferência até o último token. */
+export interface GenerationMetrics {
   totalMs: number;
-  /** generatedTokens / totalMs (definição da Tabela 5). */
-  tokensPerSecond: number;
-  /** Só a fase de decodificação (exclui o prefill). */
+  prefillMs: number;
+  decodeMs: number;
+  tokensGenerated: number;
+  prefillTokensPerSecond: number;
   decodeTokensPerSecond: number;
-  /** Tempo de cada passo (prefill por chunk + 1 por token gerado), em ms. */
   perTokenMs: number[];
+  perTokenPercentiles: { p50: number; p95: number; p99: number };
+  kvCacheApproxBytes: number;
+  memoryTimeline?: MemorySnapshot[];
+  memoryStart: MemorySnapshot;
+  memoryEnd: MemorySnapshot;
+  scenarioId: ScenarioId;
+  runIndex: number;
+  isWarmup: boolean;
+  modelId: string;
+  numThreads: number;
+  simd: boolean;
+  crossOriginIsolated: boolean;
+  timestampStart: number;
+  timestampEnd: number;
+  promptTokens: number;
+  tokenizeMs: number;
+  ttftMs: number;
   prefillChunk: number;
   stoppedBy: "eos" | "max_tokens" | "cancelled";
-  memoryStart: MemorySnapshot;
-  memoryAfterFirstToken: MemorySnapshot;
-  memoryEnd: MemorySnapshot;
-};
+}
 
-export type RuntimeInfo = {
+export interface RuntimeInfo {
   numThreads: number;
-  simd: boolean | string;
+  simd: boolean;
   crossOriginIsolated: boolean;
   inputNames: string[];
   outputNames: string[];
@@ -66,3 +79,24 @@ export type FromWorker =
   | { type: "token"; requestId: number; text: string }
   | { type: "done"; requestId: number; text: string; metrics: GenerationMetrics }
   | { type: "error"; requestId?: number; message: string };
+
+const DEFAULT_BYTES_PER_ELEMENT = 4; // float32 default
+const KV_TENSOR_PAIRS = 2; // key + value
+
+export function estimateKvCacheBytes(params: {
+  numLayers: number;
+  kvHeads: number;
+  headDim: number;
+  seqLen: number;
+  bytesPerElement?: number;
+}): number {
+  const bytesPerElement = params.bytesPerElement ?? DEFAULT_BYTES_PER_ELEMENT;
+  return (
+    KV_TENSOR_PAIRS *
+    params.numLayers *
+    params.kvHeads *
+    params.headDim *
+    params.seqLen *
+    bytesPerElement
+  );
+}
